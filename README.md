@@ -1,6 +1,6 @@
 # Tədbir Kommunikasiya Modulu (TKM)
 
-**Versiya:** 1.0.0  
+**Versiya:** 1.0.1  
 **Dil:** Azərbaycan dili  
 **İstifadə məqsədi:** Azərbaycanda tədbir komandalarının qapalı lokal şəbəkədə operativ əlaqəsi və gündəlik əməliyyatlarının koordinasiyası.
 
@@ -18,6 +18,7 @@ TKM tədbir heyətinin eyni Wi-Fi şəbəkəsində və ya mobil hotspot üzərin
 - İdarəetmə paneli: göstəricilər, hesablar, aktiv sessiyalar, sifarişlər, fasilələr və fərdi düymələr.
 - Hesabların aktiv/deaktiv edilməsi, PIN-in sıfırlanması və sessiyaların uzaqdan bağlanması.
 - Mobil və kompüter ekranlarına uyğun interfeys.
+- Yeni mesajlar üçün `bip.mp3` səs siqnalı; səsi açıb-söndürmək mümkündür.
 - Xarici CDN və brauzer kitabxanası asılılığı yoxdur; məlumatlar lokal HTTP sorğuları ilə yenilənir.
 
 ## Tələblər
@@ -126,3 +127,9 @@ Azərbaycan dilində tədbir komandaları üçün lokal kommunikasiya və əməl
 ## Buraxılışın yoxlanması
 
 Bu paketdə Python sintaksis yoxlaması və JavaScript fayllarının sintaksis yoxlaması aparılıb. Hazırlandığı mühitdə Flask/Werkzeug paketləri mövcud olmadığı və paket deposuna çıxış olmadığı üçün canlı Flask serveri və çoxcihazlı inteqrasiya sınağı icra edilməyib. İlk real tədbirdən əvvəl ayrıca kompüterdə və ən azı iki müştəri cihazında giriş, mesaj, sifariş, fasilə, rol icazələri və sessiyanın bağlanmasını yoxlayın.
+
+## Mesaj səsi və telefon bildirişləri
+
+- Yeni gələn mesajlar üçün `static/bip.mp3` səsləndirilir. Səs düyməsi ilə funksiyanı söndürmək/açmaq olar; seçim həmin cihazın brauzerində yadda saxlanır.
+- Android və iPhone-da səsin işləməsi brauzerin media siyasətindən asılıdır. İlk dəfə səsi aktivləşdirmək üçün tətbiqdə **Səs: Açıq** düyməsinə toxunun və cihazın səs səviyyəsini yoxlayın.
+- Bu buraxılış ekran sönülü və ya brauzer bağlanmış halda zəmanətli Push bildirişi göndərmir. Bunun üçün HTTPS, Push serveri və Service Worker lazımdır. iPhone-da əlavə olaraq TKM-in ana ekrana quraşdırılmış veb tətbiq kimi istifadəsi tələb oluna bilər. Hazırkı lokal HTTP şəbəkəsində bu funksiya zəmanətli deyil.

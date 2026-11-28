@@ -14,3 +14,9 @@ Bu faylda TKM versiyalarının istifadəçiyə təsir edən əsas dəyişiklikl�
 - Xarici CDN asılılığı olmadan lokal statik fayllar.
 - Dinamik mətnlərin təhlükəsiz DOM elementləri ilə göstərilməsi.
 - Aktiv sessiyaların serverdə izlənməsi və uzaqdan ləğvi.
+
+## 1.0.1 — 2026-11-29
+
+- Yeni daxil olan mesajlar üçün istifadəçinin təqdim etdiyi `bip.mp3` səs siqnalı əlavə edildi.
+- Səsi interfeysdən açıb-söndürmək və seçimi cihazda yadda saxlamaq mümkündür.
+- Səs Android və iPhone brauzerləri üçün HTML audio vasitəsilə qoşuldu; ilk səsləndirmə üçün brauzerdə istifadəçi toxunuşu tələb oluna bilər.
