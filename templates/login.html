@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1220"><title>Tədbir Kommunikasiya Modulu · Giriş</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="brand-mark">TKM</div>
+    <p class="eyebrow">LOKAL TƏDBİR ŞƏBƏKƏSİ</p>
+    <h1>Tədbir Kommunikasiya Modulu</h1>
+    <p class="muted">Tədbir komandası üçün operativ əlaqə sistemi</p>
+    {% with messages=get_flashed_messages() %}{% if messages %}<div class="alert">{{ messages[0] }}</div>{% endif %}{% endwith %}
+    <form method="post" autocomplete="on">
+      <label for="username">İstifadəçi adı</label><input id="username" name="username" autocomplete="username" required placeholder="İstifadəçi adınız">
+      <label for="pin">PIN kod</label><input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required placeholder="PIN kod">
+      <button class="primary wide" type="submit">Sistemə daxil ol</button>
+    </form>
+    <small>İlkin giriş: admin / 1234 və aparici / 1111. İlk girişdən sonra PIN-ləri dəyişin.</small>
+  </main>
+</body>
+</html>

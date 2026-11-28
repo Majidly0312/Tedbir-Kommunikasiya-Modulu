@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="az">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1220"><title>İdarəetmə paneli · TKM</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body>
+<header class="topbar"><div><div class="brandline"><span class="brand-mark small">TKM</span><strong>Tədbir Kommunikasiya Modulu</strong></div><small>İdarəçi idarəetmə paneli</small></div><div class="user-chip"><span class="online-dot"></span>{{ user['display_name'] }} <b>İDARƏÇİ</b><a href="{{ url_for('home') }}">Əsas səhifə</a><form method="post" action="{{ url_for('logout') }}"><button class="link-button" type="submit">Çıxış</button></form></div></header>
+<main class="admin-layout">
+  <section class="panel"><div class="panel-head"><div><p class="eyebrow">İDARƏETMƏ MƏRKƏZİ</p><h1>İdarəetmə paneli</h1><small class="muted">Tədbir kommunikasiya sisteminin ümumi vəziyyəti</small></div><button class="outline" id="refresh-admin" type="button">Yenilə</button></div>
+    <div class="stats-grid" id="stats-grid"><div class="stat-card"><span>İstifadəçilər</span><strong>—</strong></div><div class="stat-card"><span>Onlayn heyət</span><strong>—</strong></div><div class="stat-card"><span>Mesajlar</span><strong>—</strong></div><div class="stat-card"><span>Gözləyən sifarişlər</span><strong>—</strong></div><div class="stat-card"><span>Gözləyən fasilələr</span><strong>—</strong></div></div>
+  </section>
+  <section class="panel"><div class="panel-head"><div><p class="eyebrow">HESABLAR</p><h2>İstifadəçilərin idarə edilməsi</h2><small class="muted">Yeni hesab yaradın, hesabı deaktiv edin və ya PIN kodunu yeniləyin.</small></div></div>
+    <form id="admin-user-form" class="user-form"><input name="username" required minlength="3" maxlength="32" placeholder="İstifadəçi adı"><input name="display_name" required maxlength="60" placeholder="Ad və soyad"><select name="role"><option value="supervisor">Nəzarətçi</option><option value="presenter">Aparıcı</option><option value="admin">İdarəçi</option></select><input name="pin" required minlength="4" maxlength="12" inputmode="numeric" placeholder="PIN (4–12 rəqəm)"><button class="primary" type="submit">Hesab yarat</button></form>
+    <div id="admin-users" class="admin-list"></div>
+  </section>
+  <section class="panel"><div class="panel-head"><div><p class="eyebrow">AKTİV BAĞLANTILAR</p><h2>Onlayn sessiyalar</h2><small class="muted">Son 45 saniyədə serverlə əlaqə saxlayan cihazlar.</small></div></div><div id="admin-sessions" class="admin-list"></div></section>
+  <section class="panel"><div class="panel-head"><div><p class="eyebrow">SİFARİŞLƏR</p><h2>Sifarişlərin idarə edilməsi</h2></div></div><div id="admin-orders" class="admin-list"></div></section>
+  <section class="panel"><div class="panel-head"><div><p class="eyebrow">FASİLƏLƏR</p><h2>Fasilə sorğuları</h2></div></div><div id="admin-breaks" class="admin-list"></div></section>
+  <section class="panel"><div class="panel-head"><div><p class="eyebrow">SÜRƏTLİ ƏMRLƏR</p><h2>Fərdi düymələrin idarə edilməsi</h2></div></div><div id="admin-buttons" class="admin-list"></div></section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><script>window.TKM_ADMIN_ID={{ user['id']|tojson }};</script><script src="{{ url_for('static',filename='admin.js') }}" defer></script>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="az">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1220"><title>Tədbir Kommunikasiya Modulu</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body>
+<header class="topbar">
+  <div><div class="brandline"><span class="brand-mark small">TKM</span><strong>Tədbir Kommunikasiya Modulu</strong></div><small>Tədbir komandası üçün lokal əlaqə şəbəkəsi</small></div>
+  <div class="user-chip"><span class="online-dot"></span><span>{{ user['display_name'] }}</span><b>{{ role_labels[user['role']] }}</b>
+    {% if user['role']=='admin' %}<a href="{{ url_for('admin') }}">İdarəetmə paneli</a>{% endif %}
+    <button class="outline" id="sound-toggle" type="button" aria-pressed="true">Səs: Açıq</button>
+    <button class="outline pin-open" type="button" data-open="pin-modal">PIN dəyiş</button>
+    <form method="post" action="{{ url_for('logout') }}"><button class="link-button" type="submit">Çıxış</button></form>
+  </div>
+</header>
+<main class="layout">
+  <aside class="sidebar">
+    <div class="panel-head"><div><p class="eyebrow">SÜRƏTLİ ƏMRLƏR</p><h2>Əmrlər paneli</h2></div></div>
+    <div id="quick-groups">
+      {% for cat,items in categories.items() %}<section class="quick-category"><h3>{{ cat }}</h3><div class="quick-grid">
+        {% for item in items %}<button class="quick-btn" type="button" data-quick-label="{{ item }}" data-quick-category="{{ cat }}">{{ item }}</button>{% endfor %}
+      </div></section>{% endfor %}
+    </div>
+    <section class="quick-category"><h3>Fərdi düymələr</h3><div id="custom-buttons" class="quick-grid">
+      {% for b in buttons %}<button class="quick-btn custom" type="button" data-quick-label="{{ b['label'] }}" data-quick-category="{{ b['category'] }}">{{ b['label'] }}</button>{% endfor %}
+    </div><button class="outline wide" type="button" data-open="button-modal">＋ Fərdi düymə yarat</button></section>
+  </aside>
+  <section class="main-column">
+    <section class="panel chat-panel"><div class="panel-head"><div><p class="eyebrow">CANLI ƏLAQƏ</p><h2>Ümumi çat</h2><small class="muted">Bütün daxil olmuş iştirakçılar mesajları görə bilər</small></div><span class="live-pill"><i></i> YERLİ ŞƏBƏKƏ</span></div>
+      <div id="messages" class="messages">{% for m in messages %}<article class="message {{ m['priority'] if m['priority'] in ['normal','important','urgent'] else 'normal' }}" data-id="{{ m['id'] }}"><div class="message-meta"><strong>{{ m['sender_name'] }}</strong><span>{{ m['sender_role'] }} · {{ m['created_at'] }}</span></div><div class="message-body">{{ m['body'] }}</div><div class="message-foot">{{ m['category'] }} · {{ m['status'] }}</div></article>{% endfor %}</div>
+      <form id="chat-form" class="composer"><input id="chat-input" maxlength="2000" placeholder="Mesajınızı yazın..." autocomplete="off"><select id="priority" aria-label="Mesajın vacibliyi"><option value="normal">Normal</option><option value="important">Vacib</option><option value="urgent">Təcili</option></select><button class="primary" type="submit">Göndər</button></form>
+    </section>
+    <section class="panel"><div class="panel-head"><div><p class="eyebrow">FASİLƏ İDARƏETMƏSİ</p><h2>Fasilə sorğusu</h2><small class="muted">Sorğu administrator tərəfindən təsdiqləndikdən sonra aktiv sayılır.</small></div></div>
+      <div class="break-form"><select id="break-minutes" aria-label="Fasilə müddəti"><option value="5">5 dəqiqə</option><option value="10" selected>10 dəqiqə</option><option value="15">15 dəqiqə</option><option value="20">20 dəqiqə</option><option value="30">30 dəqiqə</option></select><input id="break-note" maxlength="300" placeholder="Qeyd (istəyə bağlı)"><button class="primary" id="break-request" type="button">Fasilə istə</button></div>
+      <div id="break-list" class="status-list">{% for b in breaks %}<div class="status-row"><div><strong>{{ b['requester_name'] }}</strong><span>{{ b['minutes'] }} dəq · {{ b['created_at'] }}</span>{% if b['note'] %}<small>{{ b['note'] }}</small>{% endif %}</div><div class="status-actions"><span class="status {{ b['status'] }}">{{ {'pending':'Gözləyir','approved':'Təsdiqləndi','rejected':'Rədd edildi'}.get(b['status'],b['status']) }}</span>{% if user['role']=='admin' and b['status']=='pending' %}<button type="button" data-break-id="{{ b['id'] }}" data-break-status="approved">Təsdiq</button><button class="danger" type="button" data-break-id="{{ b['id'] }}" data-break-status="rejected">Rədd</button>{% endif %}</div></div>{% endfor %}</div>
+    </section>
+    <section class="panel"><div class="panel-head"><div><p class="eyebrow">TƏLƏBLƏR</p><h2>Sifarişlərin vəziyyəti</h2></div></div><div id="orders-list" class="status-list">{% for o in orders %}<div class="status-row"><div><strong>{{ o['item'] }}</strong><span>{{ o['requester_name'] }} · {{ o['updated_at'] }}</span></div><div class="status-actions"><span class="status {{ o['status'] }}">{{ {'pending':'Gözləyir','accepted':'Qəbul edildi','preparing':'Hazırlanır','delivered':'Çatdırıldı','rejected':'Rədd edildi'}.get(o['status'],o['status']) }}</span>{% if user['role'] in ['admin','presenter'] %}<select aria-label="Sifariş statusu" data-order-id="{{ o['id'] }}"><option value="">Status dəyiş</option><option value="accepted">Qəbul et</option><option value="preparing">Hazırlanır</option><option value="delivered">Çatdırıldı</option><option value="rejected">Rədd et</option></select>{% endif %}</div></div>{% endfor %}</div></section>
+  </section>
+</main>
+<div id="pin-modal" class="modal"><form class="modal-card" id="pin-form"><button type="button" class="close" data-close="pin-modal" aria-label="Bağla">×</button><h2>PIN kodunu dəyiş</h2><label for="old-pin">Cari PIN</label><input id="old-pin" type="password" inputmode="numeric" required><label for="new-pin">Yeni PIN (4–12 rəqəm)</label><input id="new-pin" type="password" inputmode="numeric" minlength="4" maxlength="12" required><button class="primary wide" type="submit">Yadda saxla</button></form></div>
+<div id="button-modal" class="modal"><form class="modal-card" id="button-form"><button type="button" class="close" data-close="button-modal" aria-label="Bağla">×</button><h2>Fərdi sürətli düymə</h2><label for="new-button-label">Düymənin mətni</label><input id="new-button-label" required maxlength="90" placeholder="Məsələn: Hakimi səhnəyə çağır"><label for="new-button-category">Kateqoriya</label><input id="new-button-category" value="Fərdi" maxlength="40"><button class="primary wide" type="submit">Yarat</button></form></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>window.TKM_CONFIG={{ {'role':user['role'],'displayName':user['display_name']}|tojson }};</script><script src="{{ url_for('static',filename='app.js') }}" defer></script>
+</body></html>
